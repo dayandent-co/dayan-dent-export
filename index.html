@@ -1027,7 +1027,7 @@
       <p data-i18n="fDesc">Iranian-made hand instruments: forceps, elevators, sets &amp; kits, composite
          instruments, scalers, examination and restorative instruments, plus student sets.
          Wholesale USD price on every product — MOQ 10 pcs. Pick a category:</p>
-      <a class="catalog-btn" href="fattah-tab-catalog.pdf" target="_blank" rel="noopener" download><span aria-hidden="true">⬇</span><span data-i18n="dlCatalog">Download catalog (PDF)</span></a>
+      <a class="catalog-btn" href="fattah-tab-catalog-en.pdf" target="_blank" rel="noopener" download><span aria-hidden="true">⬇</span><span data-i18n="dlCatalog">Download catalog (PDF)</span></a>
     </div>
     <div class="cat-tabs" id="fattahTabs" role="tablist">
         <button type="button" data-cat="all"><span data-i18n="catAll">All</span><span class="n">229</span></button>
@@ -1833,6 +1833,171 @@ section[id],article[id]{scroll-margin-top:96px}
       setTimeout(function(){head.classList.remove("flash-target");},2300);
     });
   });
+})();
+</script>
+<style id="photo-lightbox-css">
+.grid-hand .card .ph img,#burGrid .bur .ph img,#fattahGrid .fattah-card .ph img,.feat-card .feat-ph img{cursor:zoom-in}
+.grid-hand .card .ph img:focus-visible,#burGrid .bur .ph img:focus-visible,#fattahGrid .fattah-card .ph img:focus-visible,.feat-card .feat-ph img:focus-visible{outline:3px solid #e8b64c;outline-offset:-3px}
+.dd-lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(18,2,34,.9);backdrop-filter:blur(7px)}
+.dd-lightbox[hidden]{display:none}
+.dd-lb-figure{margin:0;max-width:min(1100px,94vw);max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dd-lb-img{display:block;width:auto;height:auto;max-width:min(1100px,92vw);max-height:76vh;object-fit:contain;background:#fff;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.dd-lb-caption{max-width:min(900px,92vw);text-align:center;color:#fff;line-height:1.45}
+.dd-lb-caption b{display:block;font-size:clamp(1rem,2.4vw,1.35rem)}
+.dd-lb-caption span{display:block;color:#ffd97a;font-weight:700;margin-top:3px;direction:ltr;unicode-bidi:isolate}
+.dd-lb-caption small{display:block;color:rgba(255,255,255,.82);margin-top:2px}
+.dd-lb-btn{position:absolute;z-index:2;width:48px;height:48px;border:1px solid rgba(232,182,76,.75);border-radius:50%;background:rgba(43,10,78,.88);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dd-lb-btn:hover,.dd-lb-btn:focus-visible{background:#5b21b6;outline:3px solid #e8b64c;outline-offset:2px}
+.dd-lb-close{top:18px;inset-inline-end:18px;font-size:28px}
+.dd-lb-prev{inset-inline-start:18px;top:50%;transform:translateY(-50%)}
+.dd-lb-next{inset-inline-end:18px;top:50%;transform:translateY(-50%)}
+.dd-lb-count{position:absolute;bottom:16px;inset-inline-start:20px;color:rgba(255,255,255,.85);font-weight:700;direction:ltr}
+body.dd-lb-open{overflow:hidden}
+@media(max-width:640px){.dd-lightbox{padding:12px}.dd-lb-img{max-width:94vw;max-height:72vh;border-radius:14px}.dd-lb-btn{width:44px;height:44px}.dd-lb-prev{inset-inline-start:8px}.dd-lb-next{inset-inline-end:8px}.dd-lb-close{top:10px;inset-inline-end:10px}.dd-lb-count{bottom:10px;inset-inline-start:14px}}
+@media(prefers-reduced-motion:reduce){.dd-lightbox *{transition:none!important;animation:none!important}}
+</style>
+<script id="photo-lightbox-js">
+(function(){
+  "use strict";
+  var LABELS={
+    en:{close:"Close",prev:"Previous photo",next:"Next photo",enlarge:"Enlarge photo"},
+    ar:{close:"إغلاق",prev:"الصورة السابقة",next:"الصورة التالية",enlarge:"تكبير الصورة"},
+    tr:{close:"Kapat",prev:"Önceki fotoğraf",next:"Sonraki fotoğraf",enlarge:"Fotoğrafı büyüt"},
+    ru:{close:"Закрыть",prev:"Предыдущее фото",next:"Следующее фото",enlarge:"Увеличить фото"},
+    ur:{close:"بند کریں",prev:"پچھلی تصویر",next:"اگلی تصویر",enlarge:"تصویر بڑی کریں"},
+    ps:{close:"بند کړئ",prev:"مخکېنی عکس",next:"راتلونکی عکس",enlarge:"عکس لوی کړئ"},
+    fa:{close:"بستن",prev:"عکس قبلی",next:"عکس بعدی",enlarge:"بزرگ کردن عکس"}
+  };
+  function labels(){return LABELS[document.documentElement.lang]||LABELS.en;}
+  var selector=".grid-hand .card .ph img, #burGrid .bur .ph img, #fattahGrid .fattah-card .ph img, .feat-card .feat-ph img";
+  var box=document.createElement("div");
+  box.className="dd-lightbox"; box.hidden=true;
+  box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true");
+  box.innerHTML='<button type="button" class="dd-lb-btn dd-lb-close" aria-label="Close">&times;</button>'+
+    '<button type="button" class="dd-lb-btn dd-lb-prev" aria-label="Previous photo">&#8249;</button>'+
+    '<figure class="dd-lb-figure"><img class="dd-lb-img" alt=""><figcaption class="dd-lb-caption"><b></b><span></span><small></small></figcaption></figure>'+
+    '<button type="button" class="dd-lb-btn dd-lb-next" aria-label="Next photo">&#8250;</button>'+
+    '<div class="dd-lb-count" aria-live="polite"></div>';
+  document.body.appendChild(box);
+  var lbImg=box.querySelector(".dd-lb-img"), capName=box.querySelector(".dd-lb-caption b"),
+      capMeta=box.querySelector(".dd-lb-caption span"), capSub=box.querySelector(".dd-lb-caption small"),
+      closeBtn=box.querySelector(".dd-lb-close"), prevBtn=box.querySelector(".dd-lb-prev"),
+      nextBtn=box.querySelector(".dd-lb-next"), countEl=box.querySelector(".dd-lb-count");
+  var items=[], index=0, lastFocus=null, touchX=null;
+
+  function text(el){return el?el.textContent.replace(/\s+/g," ").trim():"";}
+  function cardOf(img){return img.closest(".card,.bur,.fattah-card,.feat-card");}
+  function captionFor(img){
+    var card=cardOf(img), name="", meta=[], sub="";
+    if(card){
+      name=text(card.querySelector("h3,.feat-body b"))||img.alt||"";
+      var price=text(card.querySelector(".price,.price-tag,.feat-price"));
+      var moq=text(card.querySelector(".moq-term,.feat-moq"));
+      var pack=text(card.querySelector(".pack"));
+      if(card.classList.contains("fattah-card")){
+        var code=card.getAttribute("data-code"); if(code) meta.push("Code "+code);
+        if(price) meta.push(price); meta.push("MOQ 10");
+        sub=pack;
+      }else if(card.closest("#burGrid")){
+        var size=card.querySelector(".v-size"), grit=card.querySelector(".v-grit");
+        if(size&&size.value) meta.push("Code "+size.value);
+        if(grit&&grit.selectedOptions.length) sub=text(grit.selectedOptions[0]);
+        if(price) meta.push(price); meta.push("MOQ 20");
+        if(pack) sub=(sub?sub+" · ":"")+pack;
+      }else if(card.classList.contains("feat-card")){
+        if(price) meta.push(price); if(moq) meta.push(moq);
+        sub=text(card.querySelector(".feat-body small"));
+      }else{
+        if(price) meta.push(price); if(moq) meta.push(moq);
+      }
+    }
+    return {name:name||img.alt||"",meta:meta.join(" · "),sub:sub};
+  }
+  function groupFor(img){
+    var sec=img.closest("section");
+    var all=Array.prototype.slice.call(document.querySelectorAll(selector));
+    return all.filter(function(x){
+      if(x.closest("section")!==sec) return false;
+      var c=cardOf(x);
+      return !c||!c.hidden;
+    });
+  }
+  function refreshLabels(){
+    var l=labels();
+    closeBtn.setAttribute("aria-label",l.close);
+    prevBtn.setAttribute("aria-label",l.prev);
+    nextBtn.setAttribute("aria-label",l.next);
+    box.setAttribute("aria-label",l.enlarge);
+    document.querySelectorAll(selector).forEach(function(img){
+      var c=captionFor(img);
+      img.setAttribute("aria-label",l.enlarge+(c.name?": "+c.name:""));
+    });
+  }
+  function show(i){
+    if(!items.length) return;
+    index=(i+items.length)%items.length;
+    var img=items[index], cap=captionFor(img);
+    lbImg.src=img.currentSrc||img.src;
+    lbImg.alt=img.alt||cap.name;
+    capName.textContent=cap.name;
+    capMeta.textContent=cap.meta;
+    capSub.textContent=cap.sub;
+    capSub.style.display=cap.sub?"block":"none";
+    countEl.textContent=(index+1)+" / "+items.length;
+    prevBtn.style.display=nextBtn.style.display=items.length>1?"flex":"none";
+    refreshLabels();
+  }
+  function open(img){
+    items=groupFor(img); index=Math.max(0,items.indexOf(img));
+    lastFocus=document.activeElement;
+    box.hidden=false; document.body.classList.add("dd-lb-open");
+    show(index); closeBtn.focus();
+  }
+  function close(){
+    box.hidden=true; document.body.classList.remove("dd-lb-open");
+    lbImg.removeAttribute("src");
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  function step(d){show(index+d);}
+
+  document.querySelectorAll(selector).forEach(function(img){
+    img.tabIndex=0; img.setAttribute("role","button");
+    img.addEventListener("click",function(e){
+      e.preventDefault(); e.stopPropagation(); open(img);
+    });
+    img.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();open(img);}
+    });
+  });
+  closeBtn.addEventListener("click",close);
+  prevBtn.addEventListener("click",function(e){e.stopPropagation();step(-1);});
+  nextBtn.addEventListener("click",function(e){e.stopPropagation();step(1);});
+  box.addEventListener("click",function(e){if(e.target===box) close();});
+  box.addEventListener("touchstart",function(e){touchX=e.changedTouches[0].clientX;},{passive:true});
+  box.addEventListener("touchend",function(e){
+    if(touchX===null) return;
+    var dx=e.changedTouches[0].clientX-touchX; touchX=null;
+    if(Math.abs(dx)<45) return;
+    var rtl=document.documentElement.dir==="rtl";
+    step((dx<0)!==rtl?1:-1);
+  },{passive:true});
+  document.addEventListener("keydown",function(e){
+    if(box.hidden) return;
+    var rtl=document.documentElement.dir==="rtl";
+    if(e.key==="Escape"){e.preventDefault();close();}
+    else if(e.key==="ArrowRight"){e.preventDefault();step(rtl?-1:1);}
+    else if(e.key==="ArrowLeft"){e.preventDefault();step(rtl?1:-1);}
+    else if(e.key==="Tab"){
+      var btns=[closeBtn,prevBtn,nextBtn].filter(function(b){return b.style.display!=="none";});
+      var pos=btns.indexOf(document.activeElement);
+      e.preventDefault();
+      var next=e.shiftKey?(pos<=0?btns.length-1:pos-1):(pos===btns.length-1?0:pos+1);
+      btns[next].focus();
+    }
+  });
+  var langSel=document.getElementById("langSelect");
+  if(langSel) langSel.addEventListener("change",function(){setTimeout(refreshLabels,0);});
+  refreshLabels();
 })();
 </script>
 </body>
